@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayank Shukla - Homepage</title>
+
+  <link rel="stylesheet" href="/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap" rel="stylesheet">
+
+  <style>
+    .motto {
+      text-align: center;
+      margin-top: 40px;
+      font-family: "Noto Serif", serif;
+    }
+
+    .motto h1 {
+      font-size: 2.2em;
+      color: var(--iit-delhi);
+      margin-bottom: 10px;
+    }
+
+    .motto p {
+      font-size: 1.1em;
+      max-width: 700px;
+      margin: 6px auto;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 5px auto;
+      padding: 20px;
+    }
+
+    #phone, #email {
+      cursor: pointer;
+      transition: transform 0.2s ease, color 0.2s ease;
+      display: inline-block;
+    }
+
+    #phone:hover, #email:hover {
+      transform: scale(1.04);
+      color: var(--iit-delhi);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="asset/Indian_Institute_of_Technology_Delhi_Logo.svg.webp"
+       alt="IIT Delhi Logo">
+  <img src="asset/IIT_Kharagpur_Logo (1).svg"
+       alt="IIT Kharagpur Logo">
+</header>
+
+<section class="motto">
+  <h1>॥ योगः कर्मसु कौशलम् ॥</h1>
+  <p>कर्मों में कुशलता ही योग है — भगवद् गीता</p>
+  <p>Yoga is excellence in action — Bhagavad Gita</p>
+</section>
+
+<main>
+  <h1>Mayank Shukla</h1>
+
+  <p>
+    <strong>Email:</strong>
+    <span id="email">xxxxxx [at] cse [dot] iitd [dot] ac [dot] in</span>
+  </p>
+
+  <p>
+    <strong>Mobile:</strong>
+    <span id="phone">+91-XXXXXXXXXX</span>
+  </p>
+
+  <p><strong>Location:</strong> New Delhi, India</p>
+
+  <h2 class="section-title">Education</h2>
+  <p>
+    <strong>Indian Institute of Technology Delhi</strong> — PhD (Computer Science & Engineering, 2025–ongoing)<br>
+    <strong>Indian Institute of Technology Kharagpur</strong> — B.Tech in Electrical Engineering<br>
+    Micro-specialization in Engineering Systems Reliability (2020–2024)
+  </p>
+
+  <h2 class="section-title">About Me</h2>
+  <p>
+    I am a PhD scholar in Computer Science and Engineering at IIT Delhi, working at the intersection
+    of artificial intelligence and computer networking systems under supervision of Professor Tarun Mangla. My academic interests include
+    machine learning for networked systems, complex networks, reliability engineering, and
+    data-driven system design.
+  </p>
+</main>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+
+<script>
+  // Email reveal
+  document.getElementById("email").addEventListener("click", function () {
+    this.textContent = "mayank@cse.iitd.ac.in";
+  });
+
+  // Phone reveal
+  document.getElementById("phone").addEventListener("click", function () {
+    this.textContent = "+91-93056 31307";
+  });
+
+  // Dark mode toggle
+  const toggleBtn = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    toggleBtn.textContent = "☀️";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      localStorage.setItem("theme", "light");
+      toggleBtn.textContent = "🌙";
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", "dark");
+      toggleBtn.textContent = "☀️";
+    }
+  });
+</script>
+
+</body>
+</html>
